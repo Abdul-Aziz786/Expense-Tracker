@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:expense_manager/features/shell/app_shell.dart';
+import 'package:expense_manager/core/constants/currencies.dart';
 import 'package:expense_manager/core/constants/enums.dart';
 import 'package:expense_manager/data/local/app_database.dart';
 import 'package:expense_manager/data/repositories/settings_repository.dart';
@@ -238,6 +239,58 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(TransactionFormScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await s.db.close();
+  });
+
+  testWidgets('saving a new transaction lands on the Transactions tab', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1000, 1600));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final s = await setup();
+    await tester.pumpWidget(
+      wrap(s.app, s.sync, s.auth, s.lock, const AppShell()),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    int tab() =>
+        tester.widget<IndexedStack>(find.byType(IndexedStack).first).index!;
+    expect(tab(), 0);
+    // A filter left over from a dashboard total must not hide the new row.
+    await s.app.transactions.setFilter(
+      s.app.transactions.filter.copyWith(type: TransactionType.income),
+    );
+
+    await tester.tap(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.label == 'New Transaction' &&
+            widget.properties.button == true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(DropdownButtonFormField<String>).at(0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Food').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButtonFormField<String>).at(1));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cash').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Amount ($defaultCurrency)'),
+      '12.50',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Add Transaction'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TransactionFormScreen), findsNothing);
+    expect(tab(), 2);
+    expect(s.app.transactions.filter.type, isNull);
+    expect(await s.db.transactionsDao.allActive(), hasLength(1));
     await s.db.close();
   });
 }

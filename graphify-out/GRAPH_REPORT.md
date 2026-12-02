@@ -1,17 +1,17 @@
 # Graph Report - Expense Tracker  (2026-12-02)
 
 ## Corpus Check
-- 319 files · ~297,190 words
+- 319 files · ~297,511 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 21 file(s) not represented in the graph (top: .xml 11, (none) 5, .properties 2)
 
 ## Summary
-- 4190 nodes · 6104 edges · 912 communities (163 shown, 749 thin omitted)
+- 4193 nodes · 6119 edges · 922 communities (172 shown, 750 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `510a7d1e`
+- Built from commit: `4a4775c5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -28,7 +28,7 @@
 - app_stream_bridge.dart
 - flows.js
 - transaction_query.dart
-- main.dart
+- recurring_view_model.dart
 - DataClass
 - sync_engine_test.dart
 - @DriftAccessor
@@ -37,8 +37,8 @@
 - with
 - 20261125000000_initial_schema.sql
 - sync_service.dart
-- package:expense_manager/core/constants/enums.dart
-- run_lifecycle_matrix.py
+- package:provider/provider.dart
+- reset_test_user.py
 - summary_card.dart
 - notification_service.dart
 - app_provider.dart
@@ -58,14 +58,14 @@
 - analysis_options.yaml
 - MainActivity.kt
 - accounts_dao.dart
-- transaction_date_time_fields.dart
+- .agents/skills/flutter-device-testing/scripts/run_lifecycle_matrix.py
 - recurring_rule_editor.dart
 - categories.dart
 - dev_dependencies
 - backup_service.dart
-- dashboard_recent_transactions.dart
+- package:expense_manager/data/local/app_database.dart
 - secure_key_store.dart
-- csv_export_test.dart
+- repository_behavior_test.dart
 - backup_roundtrip_test.dart
 - transaction_form_body.dart
 - package:expense_manager/core/formatters.dart
@@ -83,7 +83,7 @@
 - recurring_rule_form_fields.dart
 - Set
 - architecture_boundary_test.dart
-- history_list_view.dart
+- .claude/skills/flutter-device-testing/scripts/run_lifecycle_matrix.py
 - transaction_input.dart
 - app.dart
 - currencies.dart
@@ -92,7 +92,7 @@
 - analytics_view_model.dart
 - goals_dao.dart
 - app_lock_widget_test.dart
-- dashboard_screen.dart
+- CategoriesViewModel
 - transaction_list_screen.dart
 - export_provider_test.dart
 - budget_summary_card.dart
@@ -100,12 +100,12 @@
 - _
 - dart:io
 - package:expense_manager/core/focus_utils.dart
-- transaction_tile.dart
+- analytics_trend_card.dart
 - transaction_entity.dart
 - settings_repository.dart
 - theme.dart
 - settings_screen.dart
-- accounts_view_model.dart
+- budgets_view_model.dart
 - package:expense_manager/data/local/app_database.dart
 - snapshot_view_model.dart
 - _
@@ -119,7 +119,7 @@
 - transaction_filters_bar.dart
 - app_bottom_bar.dart
 - preferences_view_model.dart
-- transaction_form_widget_test.dart
+- auth_dialogs.dart
 - categories_dao.dart
 - export_result.dart
 - dashboard_data_widget_test.dart
@@ -134,83 +134,93 @@
 - category_budget_tile.dart
 - List
 - goal_editor_form_fields.dart
-- package:expense_manager/data/repositories/settings_repository.dart
+- package:flutter_test/flutter_test.dart
 - formatters.dart
-- State
+- accounts_view_model.dart
 - AppDatabase
-- category_repository.dart
-- package:provider/provider.dart
+- analytics_series_selector.dart
+- app_guest_handoff_service.dart
 - goals_screen.dart
 - transaction_search_field.dart
-- empty_state.dart
+- app_dialog_actions.dart
 - secure_key_store_test.dart
-- package:flutter/material.dart
-- auth_handoff_command_test.dart
+- package:expense_manager/core/constants/enums.dart
+- budget_service.dart
 - sync_queue_dao.dart
 - budgets_dao.dart
 - settings_dao.dart
 - recurring_rules_table.dart
-- repository_behavior_test.dart
-- ValueChanged
+- goal_repository.dart
+- analytics_category_card.dart
 - exchange_rates_dao.dart
 - export_share_service.dart
 - recurring_dao.dart
 - transactions_table.dart
 - transaction_history_item.dart
-- budget_amount_field.dart
+- State
 - pie_legend.dart
 - sync_columns.dart
 - sync_queue_table.dart
-- history_tile.dart
-- export_share_service_test.dart
+- analytics_chart_data.dart
+- goal_card.dart
 - goals_table.dart
 - accounts.dart
 - categories_table.dart
 - account_tile.dart
 - int?
-- SupabaseClient
-- SyncEngine
+- transaction_form_provider_test.dart
+- type_chip.dart
 - analytics_snapshot.dart
 - export_ready_sheet_test.dart
 - release.sh
-- recurring_rule_card.dart
+- transaction_list_app_bar.dart
 - history_item_projector.dart
+- json
 - category_account_total.dart
 - guest_handoff.dart
+- analytics_pie_chart.dart
+- dashboard_summary_cards.dart
+- goal_progress.dart
+- database_migration_test.dart
 - dashboard_budget_card.dart
+- offline_sync_test.dart
+- analytics_summary_cards.dart
 - appium
 - account_type_total.dart
+- attachment_picker.dart
 - transactions_dao.g.dart
+- analytics_content.dart
 - VoidCallback?
+- transaction_attachment_field.dart
 
 ## God Nodes (most connected - your core abstractions)
-1. `StatelessWidget` - 88 edges
+1. `StatelessWidget` - 90 edges
 2. `AppDatabase` - 42 edges
 3. `byLabel()` - 38 edges
 4. `_` - 31 edges
 5. `dependencies` - 27 edges
 6. `Ui` - 25 edges
 7. `goTo()` - 25 edges
-8. `CategoriesViewModel` - 23 edges
+8. `TransactionsViewModel` - 24 edges
 9. `AuthViewModel` - 23 edges
-10. `TransactionsViewModel` - 21 edges
+10. `CategoriesViewModel` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `_SuccessfulSignInAuth` --inherits--> `AuthViewModel`  [EXTRACTED]
-  test/auth_handoff_command_test.dart → lib/providers/auth_view_model.dart
 - `V1AppDatabase` --inherits--> `AppDatabase`  [EXTRACTED]
   test/database_migration_test.dart → lib/data/local/app_database.dart
-- `_SlowTransactionRepository` --inherits--> `TransactionRepository`  [EXTRACTED]
-  test/transaction_history_loading_test.dart → lib/data/repositories/transaction_repository.dart
+- `_SuccessfulSignInAuth` --inherits--> `AuthViewModel`  [EXTRACTED]
+  test/auth_handoff_command_test.dart → lib/providers/auth_view_model.dart
 - `_OfflineRevokeRemote` --inherits--> `SupabaseDataSource`  [EXTRACTED]
   test/auth_sign_out_test.dart → lib/data/remote/supabase_data_source.dart
 - `FakeSupabaseDataSource` --inherits--> `SupabaseDataSource`  [EXTRACTED]
   test/sync_engine_test.dart → lib/data/remote/supabase_data_source.dart
+- `TransactionInput` --configures--> `freezed`  [EXTRACTED]
+  lib/data/models/transaction_input.dart → pubspec.yaml
 
 ## Import Cycles
 - None detected.
 
-## Communities (912 total, 749 thin omitted)
+## Communities (922 total, 750 thin omitted)
 
 ### Community 0 - "app_database.dart"
 Cohesion: 0.03
@@ -229,28 +239,28 @@ Cohesion: 0.05
 Nodes (41): dependencies, connectivity_plus, crypto, csv, cupertino_icons, drift, drift_flutter, file_picker (+33 more)
 
 ### Community 5 - "filters_theme_budget_widget_test.dart"
-Cohesion: 0.07
-Nodes (19): build, createState, _destinations, _index, _screens, _Harness, inSheet, main (+11 more)
+Cohesion: 0.06
+Nodes (18): createState, _destinations, _index, _screens, _Harness, inSheet, main, seedTransaction (+10 more)
 
 ### Community 6 - "integration_helpers.dart"
 Cohesion: 0.04
 Nodes (43): accounts, app, applyIntegrationDatabaseKey, auth, buildApp, bytes, categories, cipher (+35 more)
 
 ### Community 7 - "app_owner_service.dart"
-Cohesion: 0.05
-Nodes (40): AccountRepository, accounts, AppOwnerCleanupService, categories, clear, db, exchange, queueDefaultsIfNeeded (+32 more)
+Cohesion: 0.09
+Nodes (19): accounts, AppOwnerService, assign, backup, captureGuestBackup, categories, cleanup, commitHandoff (+11 more)
 
 ### Community 9 - "transactions_view_model.dart"
-Cohesion: 0.05
-Nodes (37): AttachmentPicker, FilePickerAttachmentPicker, pickAttachmentPath, addTransaction, _attachmentPicker, _changed, deleteTransaction, fetchHistoryPage (+29 more)
+Cohesion: 0.07
+Nodes (26): addTransaction, _attachmentPicker, _changed, deleteTransaction, fetchHistoryPage, _filter, filterFromInputs, _hasMoreHistory (+18 more)
 
 ### Community 10 - "utils.dart"
 Cohesion: 0.12
 Nodes (13): addMonths, AppUtils, clampInt, daysInMonth, decodeMap, endOfMonth, monthKey, newId (+5 more)
 
 ### Community 11 - "app_stream_bridge.dart"
-Cohesion: 0.07
-Nodes (25): accounts, AppStreamBridge, budgets, categories, db, dispose, goals, _historyCountSubscription (+17 more)
+Cohesion: 0.10
+Nodes (16): accounts, AppStreamBridge, budgets, categories, db, dispose, goals, _historyCountSubscription (+8 more)
 
 ### Community 13 - "flows.js"
 Cohesion: 0.06
@@ -260,9 +270,9 @@ Nodes (79): openBudgets(), setNetwork(), isSelected(), listExports(), newExport(
 Cohesion: 0.09
 Nodes (20): accountId, accountIds, amountCents, amountLowToHigh, categoryId, categoryIds, copyWith, from (+12 more)
 
-### Community 15 - "main.dart"
-Cohesion: 0.12
-Nodes (12): app, auth, callbackDispatcher, lock, main, notifications, scheduleSync, services (+4 more)
+### Community 15 - "recurring_view_model.dart"
+Cohesion: 0.08
+Nodes (21): RecurringRepository, _categories, categoryName, _changed, expenseCategories, historyCategoryLabels, incomeCategories, load (+13 more)
 
 ### Community 16 - "DataClass"
 Cohesion: 0.16
@@ -270,7 +280,7 @@ Nodes (20): Account, AccountsCompanion, Budget, BudgetsCompanion, CategoriesComp
 
 ### Community 17 - "sync_engine_test.dart"
 Cohesion: 0.06
-Nodes (32): accountId, accounts, categories, categoryId, channel, cloudRow, cloudRows, db (+24 more)
+Nodes (35): SyncEngine, accountId, accounts, categories, categoryId, channel, cloudRow, cloudRows (+27 more)
 
 ### Community 18 - "@DriftAccessor"
 Cohesion: 0.14
@@ -278,7 +288,7 @@ Nodes (9): AccountsDao, BudgetsDao, CategoriesDao, ExchangeRatesDao, GoalsDao, R
 
 ### Community 19 - "package:expense_manager/core/utils.dart"
 Cohesion: 0.07
-Nodes (26): allCategoryBudgets, amountFor, BudgetRepository, db, deviceId, month, setCategoryBudget, setMonth (+18 more)
+Nodes (25): allCategoryBudgets, amountFor, BudgetRepository, db, deviceId, month, setCategoryBudget, setMonth (+17 more)
 
 ### Community 20 - "package.json"
 Cohesion: 0.11
@@ -296,17 +306,17 @@ Nodes (21): accounts_user_updated_idx, budgets_user_month_idx, budgets_user_upda
 Cohesion: 0.09
 Nodes (22): conflicts, db, error, _findById, lockTimeout, _mergeRevisions, _normalize, normalizeWire (+14 more)
 
-### Community 25 - "package:expense_manager/core/constants/enums.dart"
-Cohesion: 0.06
-Nodes (29): main, main, TransactionSort, TransactionRepository, build, FilterSortField, onChanged, value (+21 more)
+### Community 25 - "package:provider/provider.dart"
+Cohesion: 0.12
+Nodes (12): appStateProviders, main, app, db, main, openEditor, setup, teardown (+4 more)
 
-### Community 26 - "run_lifecycle_matrix.py"
-Cohesion: 0.06
-Nodes (46): deep_link_command(), lifecycle_command(), main(), MatrixError, normalize_lifecycle_result(), normalize_preflight_result(), parse_args(), preflight_commands() (+38 more)
+### Community 26 - "reset_test_user.py"
+Cohesion: 0.10
+Nodes (16): account_id(), build_rows(), category_id(), chunks(), generated_transaction_specs(), iso(), load_env(), main() (+8 more)
 
 ### Community 27 - "summary_card.dart"
-Cohesion: 0.07
-Nodes (24): AppDialogActions, build, cancelLabel, confirmLabel, onCancel, onConfirm, onPrimaryColor, outlineColor (+16 more)
+Cohesion: 0.18
+Nodes (10): build, cards, color, icon, onTap, subtitle, SummaryCard, SummaryCardGrid (+2 more)
 
 ### Community 28 - "notification_service.dart"
 Cohesion: 0.14
@@ -337,20 +347,20 @@ Cohesion: 0.10
 Nodes (19): appLockEnabled, authChoiceMade, authMode, baseCurrency, currency, deviceId, fullRepullDone, lastBudgetNotification (+11 more)
 
 ### Community 41 - "StatelessWidget"
-Cohesion: 0.07
-Nodes (25): AuthGuestButton, AuthModeToggle, AuthSubmitButton, build, busy, enabled, onPressed, onToggle (+17 more)
+Cohesion: 0.06
+Nodes (27): AuthGuestButton, AuthModeToggle, AuthSubmitButton, build, busy, enabled, onPressed, onToggle (+19 more)
 
 ### Community 43 - "currency_preference_service.dart"
-Cohesion: 0.17
-Nodes (10): canSync, _clearPending, CurrencyPreferenceService, _lastOperation, mirror, _mirror, pull, _pull (+2 more)
+Cohesion: 0.15
+Nodes (11): canSync, _clearPending, CurrencyPreferenceService, _lastOperation, mirror, _mirror, pull, _pull (+3 more)
 
 ### Community 45 - "supabase_data_source.dart"
-Cohesion: 0.12
-Nodes (9): SyncReport, auth, client, main, remote, user, main, pass (+1 more)
+Cohesion: 0.10
+Nodes (13): SyncReport, auth, client, main, MockGoTrueClient, MockSupabaseClient, remote, user (+5 more)
 
 ### Community 46 - "auth_screen.dart"
-Cohesion: 0.08
-Nodes (22): args, AuthScreen, AuthScreenArgs, _AuthScreenState, build, createState, dispose, _email (+14 more)
+Cohesion: 0.06
+Nodes (33): initState, args, AuthScreen, AuthScreenArgs, _AuthScreenState, build, createState, dispose (+25 more)
 
 ### Community 52 - "Table"
 Cohesion: 0.36
@@ -365,7 +375,7 @@ Cohesion: 0.18
 Nodes (10): AndroidDownloadsExportFileWriter, _channel, DocumentsExportFileWriter, ExportFileWriter, file, locationLabel, partial, _saveToDownloads (+2 more)
 
 ### Community 60 - "chart_styles.dart"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (10): border, ChartStyles, color, gradient, grid, gridInterval, palette, tooltipPadding (+2 more)
 
 ### Community 61 - "analysis_options.yaml"
@@ -373,16 +383,16 @@ Cohesion: 0.33
 Nodes (5): analyzer, exclude, include, linter, rules
 
 ### Community 64 - "accounts_dao.dart"
-Cohesion: 0.19
+Cohesion: 0.21
 Nodes (8): all, allIncludingDeleted, findById, upsert, watchAll, _, AccountsDaoManager, managers
 
-### Community 67 - "transaction_date_time_fields.dart"
+### Community 67 - ".agents/skills/flutter-device-testing/scripts/run_lifecycle_matrix.py"
 Cohesion: 0.20
-Nodes (8): build, date, onDatePicked, onTimePicked, _pickDate, _pickTime, time, TransactionDateTimeFields
+Nodes (15): deep_link_command(), lifecycle_command(), main(), MatrixError, normalize_lifecycle_result(), normalize_preflight_result(), parse_args(), preflight_commands() (+7 more)
 
 ### Community 71 - "recurring_rule_editor.dart"
 Cohesion: 0.07
-Nodes (28): build, CategoriesScreen, _showEditor, _accountId, _amount, build, _categoriesOf, _categoryId (+20 more)
+Nodes (26): build, _generateDue, RecurringScreen, _accountId, _amount, _categoryId, context, createState (+18 more)
 
 ### Community 72 - "categories.dart"
 Cohesion: 0.18
@@ -393,24 +403,24 @@ Cohesion: 0.20
 Nodes (10): dev_dependencies, build_runner, drift_dev, flutter_lints, flutter_test, freezed, integration_test, mocktail (+2 more)
 
 ### Community 76 - "backup_service.dart"
-Cohesion: 0.09
-Nodes (18): db, deviceId, entity, exportCsv, exportCsvEntities, exportJson, exportJsonString, exportTransactionsCsv (+10 more)
+Cohesion: 0.10
+Nodes (17): BackupService, db, deviceId, entity, exportCsv, exportCsvEntities, exportJson, exportJsonString (+9 more)
 
-### Community 77 - "dashboard_recent_transactions.dart"
-Cohesion: 0.15
-Nodes (8): accountById, build, categoryById, currency, DashboardRecentTransactions, onSeeAll, recentRows, main
+### Community 77 - "package:expense_manager/data/local/app_database.dart"
+Cohesion: 0.12
+Nodes (13): account, AccountSummary, balanceCents, fromTotals, category, CategoryBudgetProgress, limitCents, spentCents (+5 more)
 
 ### Community 80 - "secure_key_store.dart"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (12): clearDatabaseKey, databaseKey, databaseKeyName, delete, FlutterSecureKeyValueStore, read, SecureKeyStore, SecureKeyValueStore (+4 more)
 
-### Community 83 - "csv_export_test.dart"
-Cohesion: 0.07
-Nodes (25): AppGuestHandoffService, backup, captureGuestBackup, commitHandoff, db, discardCapturedBackup, goals, hasGuestData (+17 more)
+### Community 83 - "repository_behavior_test.dart"
+Cohesion: 0.05
+Nodes (45): TransactionSort, CategoryRepository, TransactionRepository, build, FilterSortField, onChanged, value, accounts (+37 more)
 
 ### Community 84 - "backup_roundtrip_test.dart"
-Cohesion: 0.08
-Nodes (20): accountId, accounts, backup, budgets, categories, categoryId, db, goals (+12 more)
+Cohesion: 0.11
+Nodes (16): accountId, accounts, backup, budgets, categories, categoryId, db, goals (+8 more)
 
 ### Community 90 - "transaction_form_body.dart"
 Cohesion: 0.05
@@ -429,12 +439,12 @@ Cohesion: 0.07
 Nodes (27): _connectivitySubscription, db, dispose, _disposed, engine, error, _finishRun, initialize (+19 more)
 
 ### Community 100 - "supabase_data_source.dart"
-Cohesion: 0.11
-Nodes (17): client, CurrencyPreferenceRemote, currentUser, currentUserId, fetchCurrencyPreference, fetchSince, isSignedIn, pageSize (+9 more)
+Cohesion: 0.12
+Nodes (15): client, currentUser, currentUserId, fetchCurrencyPreference, fetchSince, isSignedIn, pageSize, signIn (+7 more)
 
 ### Community 106 - "transaction_form_screen.dart"
-Cohesion: 0.09
-Nodes (26): _apply, initState, _accountId, _amount, _attachmentPath, build, _categoryId, createState (+18 more)
+Cohesion: 0.08
+Nodes (26): build, _apply, initState, _accountId, _amount, _attachmentPath, build, _categoryId (+18 more)
 
 ### Community 107 - "transaction_repository.dart"
 Cohesion: 0.08
@@ -445,24 +455,24 @@ Cohesion: 0.14
 Nodes (10): build, createState, currency, DashboardIncomeExpenseChart, _DashboardIncomeExpenseChartState, monthExpense, monthIncome, _onBarTouch (+2 more)
 
 ### Community 110 - "analytics_screen.dart"
-Cohesion: 0.04
-Nodes (81): color, label, legendEntries, series, build, controller, createState, build (+73 more)
+Cohesion: 0.15
+Nodes (16): createState, build, _controller, dispose, build, onSelected, selected, build (+8 more)
 
 ### Community 112 - "CategoriesViewModel"
-Cohesion: 0.15
-Nodes (9): AccountsScreen, build, _showEditor, initState, build, TransactionListScreen, _withSearch, AccountsViewModel (+1 more)
+Cohesion: 0.16
+Nodes (8): AccountsScreen, build, _showEditor, build, TransactionListScreen, _withSearch, AccountsViewModel, PreferencesViewModel
 
 ### Community 114 - "accounts_table.dart"
 Cohesion: 0.22
 Nodes (7): colorValue, currencyCode, isDefault, name, note, primaryKey, type
 
 ### Community 117 - "auth_view_model.dart"
-Cohesion: 0.09
-Nodes (21): AuthState, busy, chooseGuest, cloudAvailable, email, error, friendlyAuthError, message (+13 more)
+Cohesion: 0.06
+Nodes (30): AuthState, busy, chooseGuest, cloudAvailable, email, error, friendlyAuthError, message (+22 more)
 
 ### Community 119 - "currency_preference_test.dart"
-Cohesion: 0.15
-Nodes (11): currentUserId, failRead, failWrite, fetchCurrencyPreference, harness, isSignedIn, main, reads (+3 more)
+Cohesion: 0.13
+Nodes (13): CurrencyPreferenceRemote, currentUserId, failRead, failWrite, FakeCurrencyRemote, fetchCurrencyPreference, harness, isSignedIn (+5 more)
 
 ### Community 120 - "recurring_rule_form_fields.dart"
 Cohesion: 0.10
@@ -476,9 +486,9 @@ Nodes (9): currencyCode, ExchangeRates, fetchedAt, primaryKey, rateToBase, key, 
 Cohesion: 0.20
 Nodes (7): _dartFilesUnder, data, directory, main, providers, views, _violations
 
-### Community 125 - "history_list_view.dart"
-Cohesion: 0.20
-Nodes (5): TransactionHistoryItem, build, HistoryListView, onFetchNextPage, state
+### Community 125 - ".claude/skills/flutter-device-testing/scripts/run_lifecycle_matrix.py"
+Cohesion: 0.27
+Nodes (10): deep_link_command(), lifecycle_command(), normalize_lifecycle_result(), normalize_preflight_result(), preflight_commands(), redact(), run_matrix(), run_step() (+2 more)
 
 ### Community 126 - "transaction_input.dart"
 Cohesion: 0.19
@@ -501,32 +511,32 @@ Cohesion: 0.10
 Nodes (17): AnalyticsViewModel, _app, dispose, _future, _load, _loadedRevision, _onAppDataChanged, _range (+9 more)
 
 ### Community 158 - "goals_dao.dart"
-Cohesion: 0.27
+Cohesion: 0.24
 Nodes (6): all, upsert, watchAll, _, GoalsDaoManager, managers
 
 ### Community 159 - "app_lock_widget_test.dart"
-Cohesion: 0.13
-Nodes (15): _authenticate, build, _busy, createState, initState, LockScreen, _LockScreenState, build (+7 more)
+Cohesion: 0.07
+Nodes (27): _authenticate, build, _busy, createState, initState, LockScreen, _LockScreenState, app (+19 more)
 
-### Community 162 - "dashboard_screen.dart"
-Cohesion: 0.12
-Nodes (14): initState, BudgetScreen, build, _editCategoryBudget, build, DashboardScreen, onOpenBudgets, _openType (+6 more)
+### Community 162 - "CategoriesViewModel"
+Cohesion: 0.20
+Nodes (8): build, CategoriesScreen, _showEditor, build, _categoriesOf, build, _load, CategoriesViewModel
 
 ### Community 164 - "transaction_list_screen.dart"
 Cohesion: 0.21
 Nodes (11): BackupScreen, _BackupScreenState, build, _busy, createState, _exportCsv, _exportJson, _importJson (+3 more)
 
 ### Community 167 - "export_provider_test.dart"
-Cohesion: 0.17
-Nodes (10): app, captured, contents, db, main, path, picker, pickJsonPath (+2 more)
+Cohesion: 0.10
+Nodes (15): app, captured, contents, db, main, path, picker, pickJsonPath (+7 more)
 
 ### Community 168 - "budget_summary_card.dart"
 Cohesion: 0.18
 Nodes (9): amountText, BudgetSummaryCard, build, currencyCode, isOverBudget, progressFraction, summaryText, title (+1 more)
 
 ### Community 170 - "goal_editor_sheet.dart"
-Cohesion: 0.09
-Nodes (19): build, context, createState, currencyCode, dispose, goal, _goalIcons, goals (+11 more)
+Cohesion: 0.08
+Nodes (21): build, context, createState, currencyCode, dispose, goal, _GoalEditorSheet, _GoalEditorSheetState (+13 more)
 
 ### Community 171 - "_"
 Cohesion: 0.25
@@ -537,12 +547,12 @@ Cohesion: 0.33
 Nodes (5): BackupFilePicker, FilePickerBackupFilePicker, pickJsonPath, read, _FakeBackupFilePicker
 
 ### Community 175 - "package:expense_manager/core/focus_utils.dart"
-Cohesion: 0.08
-Nodes (20): AuthEmailField, AuthPasswordField, build, controller, obscure, onToggleObscure, validator, build (+12 more)
+Cohesion: 0.05
+Nodes (32): categoryIcons, iconForName, of, unfocusOnTapOutside, AuthEmailField, AuthPasswordField, build, controller (+24 more)
 
-### Community 182 - "transaction_tile.dart"
-Cohesion: 0.10
-Nodes (17): action, build, SectionHeader, title, accountName, amountCents, build, categoryName (+9 more)
+### Community 182 - "analytics_trend_card.dart"
+Cohesion: 0.12
+Nodes (15): build, currencyCode, expenseColor, gridStep, incomeColor, labelEvery, maxY, onToggleExpense (+7 more)
 
 ### Community 183 - "transaction_entity.dart"
 Cohesion: 0.20
@@ -560,21 +570,21 @@ Nodes (12): AppTheme, _build, dark, fromWire, icon, label, light, seed (+4 more)
 Cohesion: 0.07
 Nodes (42): _confirmReset, build, build, build, build, build, build, appLockEnabled (+34 more)
 
-### Community 192 - "accounts_view_model.dart"
-Cohesion: 0.05
-Nodes (38): _accountCurrencies, accountCurrency, accountName, _accounts, _accountSummaries, _changed, defaultAccountId, deleteAccount (+30 more)
+### Community 192 - "budgets_view_model.dart"
+Cohesion: 0.11
+Nodes (15): amountText, _budgetCents, categoryAmountText, _categoryBudgetLimits, _categorySpend, _changed, progress, _repository (+7 more)
 
 ### Community 195 - "package:expense_manager/data/local/app_database.dart"
 Cohesion: 0.09
-Nodes (19): build, detail, icon, Insight, InsightsService, title, category, CategoryBudgetProgress (+11 more)
+Nodes (17): build, detail, icon, Insight, InsightsService, title, baseOf, db (+9 more)
 
 ### Community 198 - "snapshot_view_model.dart"
-Cohesion: 0.13
-Nodes (12): AppSnapshotService, _allTotals, apply, balanceCents, build, _currentMonth, _dataRevision, _insights (+4 more)
+Cohesion: 0.14
+Nodes (11): _allTotals, apply, balanceCents, build, _currentMonth, _dataRevision, _insights, monthExpense (+3 more)
 
 ### Community 199 - "_"
-Cohesion: 0.05
-Nodes (34): _, accountName, analytics, AppPolicies, budgetAmountText, budgetWarning, categoriesOfType, categoryBudgetAmountText (+26 more)
+Cohesion: 0.11
+Nodes (18): _, accountName, analytics, AppPolicies, budgetAmountText, budgetWarning, categoriesOfType, categoryBudgetAmountText (+10 more)
 
 ### Community 201 - "recurring_input.dart"
 Cohesion: 0.20
@@ -589,8 +599,8 @@ Cohesion: 0.12
 Nodes (15): add, advance, all, db, delete, deviceId, find, generateDue (+7 more)
 
 ### Community 204 - "transaction_history_section.dart"
-Cohesion: 0.14
-Nodes (12): accountNames, build, categoryLabels, _controller, createState, dataRevision, didUpdateWidget, dispose (+4 more)
+Cohesion: 0.13
+Nodes (14): accountNames, build, categoryLabels, _controller, createState, dataRevision, didUpdateWidget, dispose (+6 more)
 
 ### Community 206 - "enums.dart"
 Cohesion: 0.16
@@ -601,24 +611,24 @@ Cohesion: 0.12
 Nodes (16): _backup, clearLocalData, exportCsv, exportCsvWithCount, exportJson, exportJsonWithCounts, importJson, _picker (+8 more)
 
 ### Community 209 - "history_paging_controller.dart"
-Cohesion: 0.12
-Nodes (16): dismiss, _dismissedIds, dispose, _disposed, fetchNextPage, _filterKey, _generation, _loadedCount (+8 more)
+Cohesion: 0.08
+Nodes (20): build, HistoryListView, onFetchNextPage, state, dismiss, _dismissedIds, dispose, _disposed (+12 more)
 
 ### Community 212 - "transaction_filters_bar.dart"
-Cohesion: 0.12
-Nodes (11): TransactionFilter, build, filter, filterCount, onOpenFilters, onSearchChanged, TransactionFiltersBar, main (+3 more)
+Cohesion: 0.25
+Nodes (7): TransactionFilter, build, filter, filterCount, onOpenFilters, onSearchChanged, TransactionFiltersBar
 
 ### Community 216 - "app_bottom_bar.dart"
-Cohesion: 0.22
-Nodes (6): AppBottomBar, build, destinations, onAdd, onDestinationSelected, selectedIndex
+Cohesion: 0.12
+Nodes (11): AppBottomBar, build, destinations, onAdd, onDestinationSelected, selectedIndex, BottomNavItem, build (+3 more)
 
 ### Community 217 - "preferences_view_model.dart"
 Cohesion: 0.10
 Nodes (18): baseCurrency, _changed, _cloudCurrency, _currencyCode, _exchangeRates, load, loadCachedRates, normalizeCurrencyCode (+10 more)
 
-### Community 230 - "transaction_form_widget_test.dart"
-Cohesion: 0.11
-Nodes (15): guest, of, openAuthScreen, showFirstRunCloudDialog, showFirstRunGuestDialog, showGuestToCloudWarningDialog, showPostSignInSyncDialog, amountField (+7 more)
+### Community 230 - "auth_dialogs.dart"
+Cohesion: 0.14
+Nodes (10): guest, of, openAuthScreen, showFirstRunCloudDialog, showFirstRunGuestDialog, showGuestToCloudWarningDialog, showPostSignInSyncDialog, controller (+2 more)
 
 ### Community 232 - "categories_dao.dart"
 Cohesion: 0.24
@@ -629,8 +639,8 @@ Cohesion: 0.13
 Nodes (14): byteCount, content, contentsLabel, CsvExport, exportCountLabel, ExportKind, file, fileName (+6 more)
 
 ### Community 235 - "dashboard_data_widget_test.dart"
-Cohesion: 0.12
-Nodes (7): _Harness, main, pumpDashboard, seed, setup, valueInSummaryCard, wrap
+Cohesion: 0.06
+Nodes (21): TransactionHistoryItem, accountById, build, categoryById, currency, DashboardRecentTransactions, onSeeAll, recentRows (+13 more)
 
 ### Community 237 - "export_ready_sheet.dart"
 Cohesion: 0.14
@@ -641,12 +651,12 @@ Cohesion: 0.13
 Nodes (14): accountId, amountText, attachmentPath, categoryId, copyWith, date, frequency, hour (+6 more)
 
 ### Community 239 - "account_repository.dart"
-Cohesion: 0.13
-Nodes (14): add, all, allIncludingDeleted, db, _defaultFields, delete, deviceId, find (+6 more)
+Cohesion: 0.09
+Nodes (19): AccountRepository, add, all, allIncludingDeleted, db, _defaultFields, delete, deviceId (+11 more)
 
 ### Community 240 - "snapshot_service.dart"
-Cohesion: 0.14
-Nodes (13): allTotals, AppSnapshotResult, budgetCents, budgets, build, categoryBudgetLimits, categorySpend, categorySpendInBase (+5 more)
+Cohesion: 0.13
+Nodes (14): allTotals, AppSnapshotResult, AppSnapshotService, budgetCents, budgets, build, categoryBudgetLimits, categorySpend (+6 more)
 
 ### Community 241 - "account_editor_form.dart"
 Cohesion: 0.13
@@ -654,7 +664,7 @@ Nodes (14): AccountEditorForm, build, currency, isDefault, nameController, noteC
 
 ### Community 242 - "filter_sheet.dart"
 Cohesion: 0.10
-Nodes (13): _accountId, _categoryId, createState, dispose, FilterSheet, _FilterSheetState, initial, _max (+5 more)
+Nodes (11): _accountId, _categoryId, createState, dispose, initial, _max, _min, _pickRange (+3 more)
 
 ### Community 245 - "category_editor_form.dart"
 Cohesion: 0.13
@@ -665,64 +675,64 @@ Cohesion: 0.15
 Nodes (12): AnalyticsRange, AnalyticsRangeX, AnalyticsService, balance, expense, income, label, percentOf (+4 more)
 
 ### Community 250 - "category_budget_tile.dart"
-Cohesion: 0.13
-Nodes (12): build, category, CategoryBudgetTile, currencyCode, fraction, limitCents, onEdit, spentCents (+4 more)
+Cohesion: 0.07
+Nodes (25): build, category, CategoryBudgetTile, currencyCode, fraction, limitCents, onEdit, spentCents (+17 more)
 
 ### Community 256 - "List"
-Cohesion: 0.07
-Nodes (25): accounts, categories, OwnerChangeResult, pendingGuestBackup, resetCurrencyCode, hasMore, HistoryPage, items (+17 more)
+Cohesion: 0.05
+Nodes (34): accounts, categories, OwnerChangeResult, pendingGuestBackup, resetCurrencyCode, hasMore, HistoryPage, items (+26 more)
 
 ### Community 258 - "goal_editor_form_fields.dart"
 Cohesion: 0.14
 Nodes (13): build, currencyCode, goal, GoalEditorFormFields, goalIcons, iconName, nameController, onIconChanged (+5 more)
 
-### Community 259 - "package:expense_manager/data/repositories/settings_repository.dart"
-Cohesion: 0.15
-Nodes (6): main, main, signOut, main, setup, wrap
+### Community 259 - "package:flutter_test/flutter_test.dart"
+Cohesion: 0.08
+Nodes (16): _host, main, main, main, signOut, main, setup, wrap (+8 more)
 
 ### Community 265 - "formatters.dart"
 Cohesion: 0.15
 Nodes (10): AppFormatters, compactMoney, date, dateAndTime, dateShort, money, month, percent (+2 more)
 
-### Community 266 - "State"
-Cohesion: 0.21
-Nodes (10): AnalyticsScreen, _AnalyticsScreenState, _GoalEditorSheet, _GoalEditorSheetState, AppShell, _AppShellState, LottieSplash, _LottieSplashState (+2 more)
+### Community 266 - "accounts_view_model.dart"
+Cohesion: 0.12
+Nodes (15): _accountCurrencies, accountCurrency, accountName, _accounts, _accountSummaries, _changed, defaultAccountId, deleteAccount (+7 more)
 
 ### Community 268 - "AppDatabase"
 Cohesion: 0.09
-Nodes (14): AppDatabase, cachedRates, convert, convertWith, db, _endpoint, ExchangeRateService, rateBase (+6 more)
+Nodes (18): AppDatabase, accounts, AppOwnerCleanupService, categories, clear, db, exchange, queueDefaultsIfNeeded (+10 more)
 
-### Community 269 - "category_repository.dart"
-Cohesion: 0.09
-Nodes (18): add, all, CategoryRepository, db, _defaultFields, deviceId, find, save (+10 more)
+### Community 269 - "analytics_series_selector.dart"
+Cohesion: 0.14
+Nodes (13): build, color, expenseColor, incomeColor, label, onToggleExpense, onToggleIncome, selected (+5 more)
 
-### Community 270 - "package:provider/provider.dart"
-Cohesion: 0.20
-Nodes (5): build, _generateDue, RecurringScreen, appStateProviders, RecurringViewModel
+### Community 270 - "app_guest_handoff_service.dart"
+Cohesion: 0.15
+Nodes (11): AppGuestHandoffService, backup, captureGuestBackup, commitHandoff, db, discardCapturedBackup, goals, hasGuestData (+3 more)
 
 ### Community 271 - "goals_screen.dart"
-Cohesion: 0.16
-Nodes (6): build, GoalsScreen, controller, ok, showGoalContributionDialog, GoalsViewModel
+Cohesion: 0.20
+Nodes (4): build, GoalsScreen, GoalsViewModel, main
 
 ### Community 274 - "transaction_search_field.dart"
-Cohesion: 0.14
-Nodes (12): build, _controller, createState, _debounce, didUpdateWidget, dispose, initState, onChanged (+4 more)
+Cohesion: 0.15
+Nodes (10): build, _controller, createState, _debounce, didUpdateWidget, dispose, initState, onChanged (+2 more)
 
-### Community 275 - "empty_state.dart"
-Cohesion: 0.08
-Nodes (20): build, ExportDetailRow, icon, label, value, action, build, EmptyState (+12 more)
+### Community 275 - "app_dialog_actions.dart"
+Cohesion: 0.05
+Nodes (34): build, ExportDetailRow, icon, label, value, AppDialogActions, build, cancelLabel (+26 more)
 
 ### Community 276 - "secure_key_store_test.dart"
 Cohesion: 0.29
 Nodes (5): delete, main, read, values, write
 
-### Community 277 - "package:flutter/material.dart"
-Cohesion: 0.07
-Nodes (18): categoryIcons, iconForName, of, unfocusOnTapOutside, AuthNoticeCard, build, message, padding (+10 more)
+### Community 277 - "package:expense_manager/core/constants/enums.dart"
+Cohesion: 0.08
+Nodes (20): BackupValidator, validate, build, onChanged, TransactionTypeSelector, value, amountCents, categoryId (+12 more)
 
-### Community 290 - "auth_handoff_command_test.dart"
+### Community 290 - "budget_service.dart"
 Cohesion: 0.17
-Nodes (9): calls, completedSyncNow, confirmSync, hasGuestData, main, port, _PortLog, signIn (+1 more)
+Nodes (11): BudgetService, hasBudget, isOverBudget, limitCents, remainingCents, shouldNotify, snapshot, spentCents (+3 more)
 
 ### Community 292 - "sync_queue_dao.dart"
 Cohesion: 0.18
@@ -740,13 +750,13 @@ Nodes (8): allValues, clear, remove, setValue, value, _, managers, SettingsDaoMa
 Cohesion: 0.17
 Nodes (11): accountId, amountCents, categoryId, frequency, isActive, lastCreatedAt, name, nextRunDate (+3 more)
 
-### Community 330 - "repository_behavior_test.dart"
+### Community 330 - "goal_repository.dart"
 Cohesion: 0.07
-Nodes (24): GoalRepository, _changed, contributeToGoal, contributeToGoalFromText, deleteGoal, goalAmountText, goalProgressList, _goals (+16 more)
+Nodes (25): add, addContribution, all, contribute, db, delete, deviceId, find (+17 more)
 
-### Community 332 - "ValueChanged"
-Cohesion: 0.17
-Nodes (9): accounts, build, FilterAccountField, onChanged, value, build, FilterTypeChips, onChanged (+1 more)
+### Community 332 - "analytics_category_card.dart"
+Cohesion: 0.18
+Nodes (10): build, centerLabel, centerValue, currencyCode, legendEntries, onSelected, sections, _AnalyticsCategoryCard (+2 more)
 
 ### Community 333 - "exchange_rates_dao.dart"
 Cohesion: 0.27
@@ -768,9 +778,9 @@ Nodes (10): accountId, amountCents, attachmentPath, categoryId, isRecurring, not
 Cohesion: 0.18
 Nodes (10): accountName, amountCents, categoryName, colorValue, currencyCode, iconName, id, occurredAt (+2 more)
 
-### Community 340 - "budget_amount_field.dart"
-Cohesion: 0.20
-Nodes (10): BudgetAmountField, _BudgetAmountFieldState, build, _controller, createState, currencyCode, didUpdateWidget, dispose (+2 more)
+### Community 340 - "State"
+Cohesion: 0.11
+Nodes (20): AnalyticsScreen, _AnalyticsScreenState, BudgetAmountField, _BudgetAmountFieldState, build, _controller, createState, currencyCode (+12 more)
 
 ### Community 341 - "pie_legend.dart"
 Cohesion: 0.10
@@ -784,13 +794,13 @@ Nodes (9): baseSnapshot, baseUpdatedAt, createdAt, deletedAt, fieldRevisions, id
 Cohesion: 0.20
 Nodes (9): attempts, createdAt, entity, entityId, id, lastError, operation, primaryKey (+1 more)
 
-### Community 345 - "history_tile.dart"
-Cohesion: 0.22
-Nodes (6): build, HistoryTile, item, onDelete, onEdit, onUndoDelete
+### Community 345 - "analytics_chart_data.dart"
+Cohesion: 0.20
+Nodes (9): color, label, legendEntries, series, _AnalyticsChartData, _AnalyticsSeries, line, pieSections (+1 more)
 
-### Community 346 - "export_share_service_test.dart"
-Cohesion: 0.22
-Nodes (5): captured, main, service, shareRoot, storageRoot
+### Community 346 - "goal_card.dart"
+Cohesion: 0.20
+Nodes (7): build, currencyCode, GoalCard, onContribute, onDelete, onEdit, progress
 
 ### Community 347 - "goals_table.dart"
 Cohesion: 0.25
@@ -812,29 +822,33 @@ Nodes (6): AccountTile, build, _iconFor, onTap, summary, typeLabel
 Cohesion: 0.09
 Nodes (18): colorValue, HistoryCategoryLabel, iconName, id, name, build, currency, DashboardChartAmountLabel (+10 more)
 
-### Community 354 - "SupabaseClient"
-Cohesion: 0.38
-Nodes (4): MockGoTrueClient, MockSupabaseClient, MockSupabaseClient, _MockClient
+### Community 354 - "transaction_form_provider_test.dart"
+Cohesion: 0.20
+Nodes (7): app, db, loadDraft, main, path, pickAttachmentPath, picker
 
-### Community 355 - "SyncEngine"
-Cohesion: 0.67
-Nodes (3): SyncEngine, ControllableSyncEngine, _SlowEngine
+### Community 355 - "type_chip.dart"
+Cohesion: 0.22
+Nodes (8): build, cents, color, currency, onPressed, selected, type, TypeChip
 
 ### Community 356 - "analytics_snapshot.dart"
-Cohesion: 0.05
-Nodes (35): BudgetService, hasBudget, isOverBudget, limitCents, remainingCents, shouldNotify, snapshot, spentCents (+27 more)
+Cohesion: 0.15
+Nodes (12): AnalyticsSnapshot, balanceCents, categoryTotalCents, categoryTotals, expenseCents, fromTransactions, incomeCents, labelEvery (+4 more)
 
 ### Community 357 - "export_ready_sheet_test.dart"
 Cohesion: 0.29
 Nodes (4): harness, main, result, tempDir
 
-### Community 360 - "recurring_rule_card.dart"
-Cohesion: 0.29
-Nodes (6): build, currencyCode, onDelete, onToggleActive, RecurringRuleCard, rule
+### Community 360 - "transaction_list_app_bar.dart"
+Cohesion: 0.25
+Nodes (4): build, onExport, preferredSize, TransactionListAppBar
 
 ### Community 361 - "history_item_projector.dart"
 Cohesion: 0.18
 Nodes (4): accountNames, call, categories, HistoryItemProjector
+
+### Community 362 - "json"
+Cohesion: 0.29
+Nodes (5): main(), MatrixError, parse_args(), _steps(), validate_matrix()
 
 ### Community 363 - "category_account_total.dart"
 Cohesion: 0.33
@@ -844,9 +858,29 @@ Nodes (5): accountId, amountCents, CategoryAccountTotal, categoryId, type
 Cohesion: 0.33
 Nodes (5): AuthHandoffOutcome, disposition, GuestHandoffDisposition, GuestHandoffPort, signedIn
 
+### Community 365 - "analytics_pie_chart.dart"
+Cohesion: 0.25
+Nodes (7): build, centerLabel, centerValue, currencyCode, onSelected, sections, _AnalyticsPieChart
+
+### Community 366 - "dashboard_summary_cards.dart"
+Cohesion: 0.25
+Nodes (7): allExpense, allIncome, balanceCents, build, currency, DashboardSummaryCards, onOpenType
+
+### Community 367 - "goal_progress.dart"
+Cohesion: 0.29
+Nodes (5): fraction, fromGoal, goal, GoalProgress, percent
+
+### Community 368 - "database_migration_test.dart"
+Cohesion: 0.29
+Nodes (4): main, migration, schemaVersion, V1AppDatabase
+
 ### Community 369 - "dashboard_budget_card.dart"
-Cohesion: 0.14
-Nodes (9): BudgetSnapshot, budget, build, currency, DashboardBudgetCard, onOpenBudgets, build, DashboardInsightsSection (+1 more)
+Cohesion: 0.11
+Nodes (10): BudgetSnapshot, _editCategoryBudget, budget, build, currency, DashboardBudgetCard, onOpenBudgets, build (+2 more)
+
+### Community 371 - "analytics_summary_cards.dart"
+Cohesion: 0.29
+Nodes (6): build, _AnalyticsSummaryCards, expenses, income, savings, savingsRate
 
 ### Community 372 - "appium"
 Cohesion: 0.40
@@ -856,33 +890,45 @@ Nodes (4): ANDROID_HOME, PATH, /opt/homebrew/opt/node@24/bin/npx, appium
 Cohesion: 0.40
 Nodes (4): accountId, AccountTypeTotal, amountCents, type
 
+### Community 374 - "attachment_picker.dart"
+Cohesion: 0.40
+Nodes (4): AttachmentPicker, FilePickerAttachmentPicker, pickAttachmentPath, _FakeAttachmentPicker
+
 ### Community 375 - "transactions_dao.g.dart"
 Cohesion: 0.50
 Nodes (3): _, managers, TransactionsDaoManager
 
+### Community 410 - "analytics_content.dart"
+Cohesion: 0.33
+Nodes (5): build, controller, _AnalyticsContent, categories, currency
+
 ### Community 432 - "VoidCallback?"
-Cohesion: 0.05
-Nodes (30): build, cloudAvailable, DashboardCloudPromptCard, onOpen, build, DashboardSyncChip, onSync, statusLabel (+22 more)
+Cohesion: 0.06
+Nodes (25): build, cloudAvailable, DashboardCloudPromptCard, onOpen, build, DashboardSyncChip, onSync, statusLabel (+17 more)
+
+### Community 921 - "transaction_attachment_field.dart"
+Cohesion: 0.33
+Nodes (5): attachmentName, build, onClear, onPick, TransactionAttachmentField
 
 ## Knowledge Gaps
-- **1835 isolated node(s):** `migration`, `open`, `schemaVersion`, `AppFormatters`, `compactMoney` (+1830 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 2903 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **749 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1835 isolated node(s):** `title`, `value`, `icon`, `color`, `subtitle` (+1830 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 2904 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **750 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `freezed` connect `dev_dependencies` to `recurring_input.dart`, `transaction_input.dart`, `transaction_entity.dart`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
-- **What connects `migration`, `open`, `schemaVersion` to the rest of the system?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **What connects `title`, `value`, `icon` to the rest of the system?**
   _1835 weakly-connected nodes found - possible missing edges._
 - **Should `app_database.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.02669169012615994 - nodes in this community are weakly interconnected._
 - **Why does `dev_dependencies` connect `dev_dependencies` to `dependencies`?**
-  _High betweenness centrality (0.024) - this node is a cross-community bridge._
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Should `transactions_dao.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
-- **Why does `TransactionEntity` connect `transaction_entity.dart` to `dev_dependencies`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `AppDatabase` connect `AppDatabase` to `app_database.dart`, `integration_helpers.dart`, `app_owner_service.dart`, `app_stream_bridge.dart`, `app_guest_handoff_service.dart`, `sync_engine_test.dart`, `@DriftAccessor`, `package:expense_manager/core/utils.dart`, `sync_service.dart`, `package:provider/provider.dart`, `export_provider_test.dart`, `settings_repository.dart`, `package:expense_manager/data/local/app_database.dart`, `goal_repository.dart`, `recurring_repository.dart`, `backup_service.dart`, `package:expense_manager/data/local/app_database.dart`, `repository_behavior_test.dart`, `backup_roundtrip_test.dart`, `transaction_form_provider_test.dart`, `sync_view_model.dart`, `transaction_repository.dart`, `account_repository.dart`, `database_migration_test.dart`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.047619047619047616 - nodes in this community are weakly interconnected._
