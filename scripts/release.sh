@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release build or run for Android.
+# Clean release build or run for Android (always starts with flutter clean).
 #   scripts/release.sh build [extra flutter args]   -> build/app/outputs/flutter-apk/app-release.apk
 #   scripts/release.sh run   [extra flutter args]   -> install and launch on a device (-d <id> to pick one)
 # Uses .env for Supabase config when present; without it the app is guest-only.
@@ -18,6 +18,8 @@ if [[ -f .env ]]; then
 else
   echo "note: no .env found, building guest-only (no cloud sync)" >&2
 fi
+
+flutter clean
 
 if [[ "$mode" == build ]]; then
   flutter build apk --release "${defines[@]}" "$@"
