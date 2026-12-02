@@ -191,6 +191,13 @@ flutter run --dart-define-from-file=.env
 flutter build apk --release --dart-define-from-file=.env
 ```
 
+Or use the release script, which picks up `.env` when it exists:
+
+```bash
+scripts/release.sh build              # build/app/outputs/flutter-apk/app-release.apk
+scripts/release.sh run -d <device-id> # install and launch the release build
+```
+
 `.env` is gitignored; keep real credentials out of version control. Empty or
 quoted values in `.env` select guest mode.
 

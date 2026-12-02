@@ -97,8 +97,8 @@
     "semantic_hash": ""
   },
   "lib/core/utils.dart": {
-    "mtime": 1796205575.3255532,
-    "seen": 1796205636.919112,
+    "mtime": 1796206643.3382077,
+    "seen": 1796208352.778632,
     "ast_hash": "629b7f02725893be7dad725ff6d77c3b",
     "semantic_hash": ""
   },
@@ -469,9 +469,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796177310.5937402,
-    "seen": 1796205636.91952,
-    "ast_hash": "fb47a4e8f3e7adf7f5faed1fd4443913",
+    "mtime": 1796208350.31526,
+    "seen": 1796208352.779047,
+    "ast_hash": "8170b052eacea4e0349e72ed8ff6e03e",
     "semantic_hash": ""
   },
   "docs/App Details.md": {
@@ -541,9 +541,9 @@
     "semantic_hash": ""
   },
   "supabase/reset_test_user.py": {
-    "mtime": 1795716711.574625,
-    "seen": 1795717052.7354329,
-    "ast_hash": "d421b90613a012b75ceff53713400dbd",
+    "mtime": 1796206643.3415616,
+    "seen": 1796208352.778773,
+    "ast_hash": "09d9eb7265c4dad475e9ce24ffcc0aa6",
     "semantic_hash": ""
   },
   "supabase/seed_test_user.sql": {
@@ -2959,8 +2959,8 @@
     "semantic_hash": ""
   },
   "lib/data/local/accounts_dao.dart": {
-    "mtime": 1796205575.325845,
-    "seen": 1796205636.919113,
+    "mtime": 1796206643.3385751,
+    "seen": 1796208352.7786329,
     "ast_hash": "ad1056723b14ace1f96524a325a5b9d5",
     "semantic_hash": ""
   },
@@ -2989,8 +2989,8 @@
     "semantic_hash": ""
   },
   "lib/data/local/budgets_dao.dart": {
-    "mtime": 1796205575.3268793,
-    "seen": 1796205636.919116,
+    "mtime": 1796206643.3393736,
+    "seen": 1796208352.7786372,
     "ast_hash": "cee036864eb48c18bb01a58cf9ab01d0",
     "semantic_hash": ""
   },
@@ -3091,8 +3091,8 @@
     "semantic_hash": ""
   },
   "lib/data/local/settings_dao.dart": {
-    "mtime": 1796205575.3261423,
-    "seen": 1796205636.919126,
+    "mtime": 1796206643.3395338,
+    "seen": 1796208352.7786481,
     "ast_hash": "17ed39c98ac486cab2cb83315ed6b397",
     "semantic_hash": ""
   },
@@ -3175,8 +3175,8 @@
     "semantic_hash": ""
   },
   "lib/data/models/export_result.dart": {
-    "mtime": 1796205583.5481572,
-    "seen": 1796205636.919135,
+    "mtime": 1796206643.339696,
+    "seen": 1796208352.778656,
     "ast_hash": "4c20b30988d3fc564e1d63f0a44b547b",
     "semantic_hash": ""
   },
@@ -3265,8 +3265,8 @@
     "semantic_hash": ""
   },
   "lib/data/remote/supabase_data_source.dart": {
-    "mtime": 1796205575.326489,
-    "seen": 1796205636.919143,
+    "mtime": 1796206643.3398972,
+    "seen": 1796208352.778666,
     "ast_hash": "a64b8b6ccebc6f3b20a7b8312c822e59",
     "semantic_hash": ""
   },
@@ -3313,8 +3313,8 @@
     "semantic_hash": ""
   },
   "lib/data/repositories/budget_repository.dart": {
-    "mtime": 1796205575.3267336,
-    "seen": 1796205636.919148,
+    "mtime": 1796206643.3400855,
+    "seen": 1796208352.778671,
     "ast_hash": "3cdd510cf79c451ecacadc59e7fe328a",
     "semantic_hash": ""
   },
@@ -3325,14 +3325,14 @@
     "semantic_hash": ""
   },
   "lib/data/repositories/currency_preference_service.dart": {
-    "mtime": 1796205575.3270233,
-    "seen": 1796205636.9191492,
+    "mtime": 1796206643.3402212,
+    "seen": 1796208352.7786722,
     "ast_hash": "f99d68a17fc31ca88b9d4c5f1309f84d",
     "semantic_hash": ""
   },
   "lib/data/repositories/exchange_rate_service.dart": {
-    "mtime": 1796205596.1364033,
-    "seen": 1796205636.91915,
+    "mtime": 1796206643.3403902,
+    "seen": 1796208352.778673,
     "ast_hash": "d3263a807133b17366549ea54ca203a6",
     "semantic_hash": ""
   },
@@ -3361,8 +3361,8 @@
     "semantic_hash": ""
   },
   "lib/data/repositories/transaction_repository.dart": {
-    "mtime": 1796205575.3280792,
-    "seen": 1796205636.919153,
+    "mtime": 1796206643.3405592,
+    "seen": 1796208352.778676,
     "ast_hash": "e273f1b3559283aff3f17f196540d751",
     "semantic_hash": ""
   },
@@ -3511,8 +3511,8 @@
     "semantic_hash": ""
   },
   "lib/features/backup/export_ready_sheet.dart": {
-    "mtime": 1796205596.1391501,
-    "seen": 1796205636.919168,
+    "mtime": 1796206643.340719,
+    "seen": 1796208352.778691,
     "ast_hash": "51d9d3d5ee062d3630c442ec162ce53f",
     "semantic_hash": ""
   },
@@ -4051,8 +4051,8 @@
     "semantic_hash": ""
   },
   "lib/providers/snapshot_view_model.dart": {
-    "mtime": 1796205596.5586288,
-    "seen": 1796205636.9192262,
+    "mtime": 1796206643.3408802,
+    "seen": 1796208352.778761,
     "ast_hash": "2793d2a984a9bd834ee609d752a431c3",
     "semantic_hash": ""
   },
@@ -4063,8 +4063,8 @@
     "semantic_hash": ""
   },
   "lib/providers/transactions_view_model.dart": {
-    "mtime": 1796205583.3998263,
-    "seen": 1796205636.919227,
+    "mtime": 1796206643.3412397,
+    "seen": 1796208352.778763,
     "ast_hash": "d3f39d6640ab8bd568f2d6ba39837954",
     "semantic_hash": ""
   },
@@ -4216,6 +4216,12 @@
     "mtime": 1796177310.615614,
     "seen": 1796205636.91954,
     "ast_hash": "5c578bf5ac04d5ae278d8f3f3139e5f9",
+    "semantic_hash": ""
+  },
+  "scripts/release.sh": {
+    "mtime": 1796208162.9936838,
+    "seen": 1796208352.778767,
+    "ast_hash": "3fa090fafc5c6cf7fcd0eed187de204b",
     "semantic_hash": ""
   },
   "appium/package-lock.json": {
