@@ -105,6 +105,7 @@ class DashboardScreen extends StatelessWidget {
               allIncome: allIncome,
               allExpense: allExpense,
               currency: currency,
+              onOpenType: (type) => _openType(context, type),
             ),
             const SizedBox(height: 20),
             DashboardBudgetCard(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:expense_manager/core/constants/enums.dart';
 import 'package:expense_manager/core/formatters.dart';
 import 'package:expense_manager/features/common/widgets/summary_card.dart';
 
@@ -11,12 +12,16 @@ class DashboardSummaryCards extends StatelessWidget {
     required this.allIncome,
     required this.allExpense,
     required this.currency,
+    this.onOpenType,
   });
 
   final int balanceCents;
   final int allIncome;
   final int allExpense;
   final String currency;
+
+  /// Opens transactions filtered to income or expense.
+  final ValueChanged<TransactionType>? onOpenType;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +41,9 @@ class DashboardSummaryCards extends StatelessWidget {
           icon: Icons.arrow_downward,
           color: Colors.green.shade600,
           subtitle: 'All Time',
+          onTap: onOpenType == null
+              ? null
+              : () => onOpenType!(TransactionType.income),
         ),
         SummaryCard(
           title: 'Total Expenses',
@@ -43,6 +51,9 @@ class DashboardSummaryCards extends StatelessWidget {
           icon: Icons.arrow_upward,
           color: theme.colorScheme.error,
           subtitle: 'All Time',
+          onTap: onOpenType == null
+              ? null
+              : () => onOpenType!(TransactionType.expense),
         ),
         SummaryCard(
           title: 'Net Savings',

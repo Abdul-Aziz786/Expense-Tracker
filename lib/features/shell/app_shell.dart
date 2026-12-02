@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'package:expense_manager/data/models/transaction_query.dart';
+import 'package:expense_manager/providers/transactions_view_model.dart';
 
 import 'package:expense_manager/features/analytics/analytics_screen.dart';
 import 'package:expense_manager/features/budgets/budget_screen.dart';
@@ -68,12 +72,19 @@ class _AppShellState extends State<AppShell> {
         destinations: _destinations,
         selectedIndex: _index,
         onDestinationSelected: (index) => setState(() => _index = index),
-        onAdd: () => pushWithoutFocus(
-          context,
-          MaterialPageRoute<void>(
-            builder: (_) => const TransactionFormScreen(),
-          ),
-        ),
+        onAdd: () async {
+          final transactions = context.read<TransactionsViewModel>();
+          final saved = await pushWithoutFocus<bool>(
+            context,
+            MaterialPageRoute<bool>(
+              builder: (_) => const TransactionFormScreen(),
+            ),
+          );
+          if (saved != true || !mounted) return;
+          // A leftover filter (e.g. from a dashboard total) could hide the new row.
+          await transactions.setFilter(const TransactionFilter());
+          if (mounted) setState(() => _index = 2);
+        },
       ),
     );
   }

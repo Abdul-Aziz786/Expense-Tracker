@@ -95,7 +95,7 @@ class _TransactionFormScreenState extends State<TransactionFormScreen> {
         ),
         id: widget.transactionId,
       );
-      if (mounted) Navigator.of(context).pop();
+      if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

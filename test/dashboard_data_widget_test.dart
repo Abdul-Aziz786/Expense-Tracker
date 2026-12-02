@@ -164,6 +164,39 @@ void main() {
     await s.db.close();
   });
 
+  for (final (title, type) in [
+    ('Total Income', TransactionType.income),
+    ('Total Expenses', TransactionType.expense),
+  ]) {
+    testWidgets('tapping $title opens transactions filtered to ${type.name}', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(1000, 1600));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final s = await setup();
+      await tester.pumpWidget(
+        wrap(
+          s,
+          const DashboardScreen(),
+          routes: {'/transactions': (_) => const TransactionListScreen()},
+        ),
+      );
+      await s.app.refreshAll();
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.ancestor(of: find.text(title), matching: find.byType(SummaryCard)),
+      );
+      // The tap awaits a provider refresh before navigating.
+      await tester.runAsync(() => pumpEventQueue(times: 5));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TransactionListScreen), findsOneWidget);
+      expect(s.app.transactions.filter.type, type);
+      await s.db.close();
+    });
+  }
+
   testWidgets('recent transactions show icon, category, note, date, account '
       'and signed amount', (tester) async {
     final s = await setup();
