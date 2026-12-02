@@ -4,6 +4,7 @@ An offline-first personal expense manager for Android. Every screen reads from a
 local encrypted database, so the app works with no network at all. When Supabase
 credentials are compiled in and the user signs in, changes sync in the
 background without ever blocking the UI.
+App Link - https://drive.google.com/file/d/1-HXd9yUGtEGXsuz6KQLP2XVk7QMDVusX/view?usp=sharing
 
 <p align="center"><img src="screenshots/app-tour.gif" width="260" alt="App tour"></p>
 
