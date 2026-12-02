@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the Lottie splash backdrop so the native-to-Flutter handoff has no flash. -->
+    <color name="splash_background">#FFF4F9FF</color>
+    <color name="splash_icon_background">#FF2160DE</color>
+</resources>

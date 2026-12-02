@@ -1,0 +1,1 @@
+{"nodes": [{"id": "$graphify-root$_supabase_migrations_20261201000000_synced_cloud_status_sql", "label": "20261201000000_synced_cloud_status.sql", "file_type": "code", "source_file": "supabase/migrations/20261201000000_synced_cloud_status.sql", "source_location": null}], "edges": []}

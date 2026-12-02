@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-11-25T17:55:31.856569+00:00",
+  "nodes": {
+    "lib_data_local_daos_accountsdao": {
+      "code_fingerprint": "1cc38ea7e17c9e2dc4bf9f62b5240cba4a0e6780fa0f619ec1fb877c6252c568",
+      "label": "AccountsDao",
+      "last": "2026-11-25T17:55:17.681431+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-25T17:55:17.681431+00:00",
+          "outcome": "useful",
+          "q": "Why does AppDatabase connect Community 18 to Community 0, Community 1, Community 6, Community 13, Community 17, Community 19, Community 20, Community 24, Community 27, Community 29, Community 35, Community 37, Community 40, Community 44, Community 49, Community 53, Community 54, Community 55, Community 58, Community 59?"
+        }
+      ],
+      "score": 0.999996209,
+      "source_file": "lib/data/local/daos.dart",
+      "status": "tentative",
+      "uses": 1
+    },
+    "lib_data_local_daos_syncqueuedao": {
+      "code_fingerprint": "1cc38ea7e17c9e2dc4bf9f62b5240cba4a0e6780fa0f619ec1fb877c6252c568",
+      "label": "SyncQueueDao",
+      "last": "2026-11-25T17:55:17.681431+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-25T17:55:17.681431+00:00",
+          "outcome": "useful",
+          "q": "Why does AppDatabase connect Community 18 to Community 0, Community 1, Community 6, Community 13, Community 17, Community 19, Community 20, Community 24, Community 27, Community 29, Community 35, Community 37, Community 40, Community 44, Community 49, Community 53, Community 54, Community 55, Community 58, Community 59?"
+        }
+      ],
+      "score": 0.999996209,
+      "source_file": "lib/data/local/daos.dart",
+      "status": "tentative",
+      "uses": 1
+    },
+    "lib_data_local_database_appdatabase": {
+      "code_fingerprint": "35f0e848d2329e583ccc8346828fbef336b22e273bdcb6000093ffccbbd8a052",
+      "label": "AppDatabase",
+      "last": "2026-11-25T17:55:17.681431+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-25T17:55:17.681431+00:00",
+          "outcome": "useful",
+          "q": "Why does AppDatabase connect Community 18 to Community 0, Community 1, Community 6, Community 13, Community 17, Community 19, Community 20, Community 24, Community 27, Community 29, Community 35, Community 37, Community 40, Community 44, Community 49, Community 53, Community 54, Community 55, Community 58, Community 59?"
+        }
+      ],
+      "score": 0.999996209,
+      "source_file": "lib/data/local/database.dart",
+      "status": "tentative",
+      "uses": 1
+    },
+    "lib_data_services_backup_service_backupservice": {
+      "code_fingerprint": "1baf837b3822c8cf4b96fe671283a639fb974684f464c0becfa8b74fdefa8182",
+      "label": "BackupService",
+      "last": "2026-11-25T17:55:17.681431+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-25T17:55:17.681431+00:00",
+          "outcome": "useful",
+          "q": "Why does AppDatabase connect Community 18 to Community 0, Community 1, Community 6, Community 13, Community 17, Community 19, Community 20, Community 24, Community 27, Community 29, Community 35, Community 37, Community 40, Community 44, Community 49, Community 53, Community 54, Community 55, Community 58, Community 59?"
+        }
+      ],
+      "score": 0.999996209,
+      "source_file": "lib/data/services/backup_service.dart",
+      "status": "tentative",
+      "uses": 1
+    },
+    "lib_providers_app_provider_appprovider": {
+      "code_fingerprint": "dd291e49e0b8298db102b51c3f849192aac7f28a16c5b7799b663aa0b48a5d66",
+      "label": "AppProvider",
+      "last": "2026-11-25T17:55:17.681431+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-25T17:55:17.681431+00:00",
+          "outcome": "useful",
+          "q": "Why does AppDatabase connect Community 18 to Community 0, Community 1, Community 6, Community 13, Community 17, Community 19, Community 20, Community 24, Community 27, Community 29, Community 35, Community 37, Community 40, Community 44, Community 49, Community 53, Community 54, Community 55, Community 58, Community 59?"
+        }
+      ],
+      "score": 0.999996209,
+      "source_file": "lib/providers/app_provider.dart",
+      "status": "tentative",
+      "uses": 1
+    },
+    "lib_sync_sync_engine_syncengine": {
+      "code_fingerprint": "e2820d3c9489001ee1d9e3caa961054e57f996f23889a42fe8caebc9b73bf2b4",
+      "label": "SyncEngine",
+      "last": "2026-11-25T17:55:17.681431+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-25T17:55:17.681431+00:00",
+          "outcome": "useful",
+          "q": "Why does AppDatabase connect Community 18 to Community 0, Community 1, Community 6, Community 13, Community 17, Community 19, Community 20, Community 24, Community 27, Community 29, Community 35, Community 37, Community 40, Community 44, Community 49, Community 53, Community 54, Community 55, Community 58, Community 59?"
+        }
+      ],
+      "score": 0.999996209,
+      "source_file": "lib/sync/sync_engine.dart",
+      "status": "tentative",
+      "uses": 1
+    }
+  },
+  "version": 1
+}

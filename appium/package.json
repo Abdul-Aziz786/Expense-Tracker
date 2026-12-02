@@ -1,0 +1,22 @@
+{
+  "name": "expense-manager-appium",
+  "private": true,
+  "description": "Appium (UiAutomator2) end-to-end tests for the Android app.",
+  "type": "module",
+  "scripts": {
+    "setup": "APPIUM_HOME=./.appium appium driver install uiautomator2",
+    "appium": "APPIUM_HOME=./.appium appium --port 4723 --log-level warn",
+    "test": "mocha 'specs/**/*.spec.js'",
+    "explore": "node tools/explore.js",
+    "test:guest": "mocha 'specs/0*.spec.js'",
+    "test:cloud": "mocha 'specs/1*.spec.js'"
+  },
+  "devDependencies": {
+    "appium": "^4.0.2",
+    "mocha": "^12.0.3",
+    "webdriverio": "^10.1.0"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  }
+}
