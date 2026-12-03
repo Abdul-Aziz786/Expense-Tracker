@@ -92,7 +92,7 @@ dedicated sync walkthrough with worked examples, see
 - **Models** (`lib/data/models/`) are plain value types shared by layers:
   `TransactionFilter`, `TransactionInput`, `TransactionEntity`, history items,
   `AccountSummary`, `GoalProgress`, `CategoryBudgetProgress`, `ExportResult`.
-- **Sync** (`lib/sync/`): `sync_service.dart` (`SyncEngine`) is push-then-pull,
+- **Sync** (`lib/sync/`): `sync_service.dart` (`SyncEngine`) is push-then-pull (pending edits merge with the cloud before upload),
   `conflict_resolver.dart` does the field-level merge, `sync_queue.dart` records
   revisions and outbox rows. It runs from a connectivity listener, on app
   resume, on sign-in and from a Workmanager periodic task (every 6 hours while

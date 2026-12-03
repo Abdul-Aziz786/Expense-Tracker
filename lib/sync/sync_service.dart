@@ -39,7 +39,7 @@ class SyncReport {
   final String? error;
 }
 
-/// Push-then-pull engine. All work happens off the UI path: providers expose
+/// Push-then-pull engine (with a merge-first pull when edits are pending). All work happens off the UI path: providers expose
 /// local data immediately, and this engine only refreshes them when finished.
 class SyncEngine {
   SyncEngine(this.db, this.remote, {this.onLocalDataChanged});
@@ -102,6 +102,21 @@ class SyncEngine {
       await db.settingsDao.setValue(SettingsKeys.fullRepullDone, 'true');
     }
     try {
+      // Uploads send whole rows. A pending edit to a row the cloud already
+      // has must first merge in fields other devices changed, or pushing it
+      // would overwrite them. Creates are new to the cloud, so they skip this.
+      var (prePulled, preConflicts, preRequeued, preChanged) = (0, 0, 0, 0);
+      final queue = await db.syncQueueDao.all();
+      if (queue.any((item) => item.operation != 'create')) {
+        final (pulled, conflicts, watermark, requeued, changed) = await _pull();
+        (prePulled, preConflicts, preRequeued, preChanged) = (
+          pulled,
+          conflicts,
+          requeued,
+          changed,
+        );
+        await _saveWatermark(watermark);
+      }
       final (pushed, failed) = await _push();
       // A failed upload must not prevent downloading changes from the cloud
       // or stop later queued records from being uploaded.
@@ -109,22 +124,14 @@ class SyncEngine {
           await _pull();
       // Refresh on every pass, not only when rows were pulled: an empty cloud
       // account still needs its local defaults seeded after an owner switch.
-      await onLocalDataChanged?.call(rowsChanged: changed > 0);
-      // The cloud trigger owns `updated_at`. Advancing the watermark from the
-      // device clock can skip other devices' changes when this clock is ahead;
-      // keep the previous value when a pull returned no rows.
-      if (remoteWatermark != null) {
-        await db.settingsDao.setValue(
-          SettingsKeys.lastSyncAt,
-          remoteWatermark.toUtc().toIso8601String(),
-        );
-      }
+      await onLocalDataChanged?.call(rowsChanged: changed + preChanged > 0);
+      await _saveWatermark(remoteWatermark);
       return SyncReport(
         state: failed > 0 ? SyncState.failed : SyncState.synced,
         pushed: pushed,
-        pulled: pulled,
-        conflicts: conflicts,
-        requeued: requeued,
+        pulled: pulled + prePulled,
+        conflicts: conflicts + preConflicts,
+        requeued: requeued + preRequeued,
         error: failed > 0
             ? '$failed local change(s) could not be uploaded and will be retried'
             : null,
@@ -132,6 +139,17 @@ class SyncEngine {
     } catch (error) {
       return SyncReport(state: SyncState.failed, error: error.toString());
     }
+  }
+
+  /// The cloud trigger owns `updated_at`. Advancing the watermark from the
+  /// device clock can skip other devices' changes when this clock is ahead;
+  /// keep the previous value when a pull returned no rows.
+  Future<void> _saveWatermark(DateTime? watermark) async {
+    if (watermark == null) return;
+    await db.settingsDao.setValue(
+      SettingsKeys.lastSyncAt,
+      watermark.toUtc().toIso8601String(),
+    );
   }
 
   /// Returns `(pushed, failed)`. Failures are recorded against the queue row

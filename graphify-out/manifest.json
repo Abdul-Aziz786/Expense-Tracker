@@ -157,8 +157,8 @@
     "semantic_hash": ""
   },
   "test/dashboard_data_widget_test.dart": {
-    "mtime": 1796210540.1296322,
-    "seen": 1796210843.072617,
+    "mtime": 1796210903.9401712,
+    "seen": 1796327671.692534,
     "ast_hash": "5d4e3cfb833b419a92c5fae1718d1494",
     "semantic_hash": ""
   },
@@ -193,15 +193,15 @@
     "semantic_hash": ""
   },
   "test/responsive_layout_test.dart": {
-    "mtime": 1796210762.1876495,
-    "seen": 1796210843.0726311,
+    "mtime": 1796210903.9402952,
+    "seen": 1796327671.692548,
     "ast_hash": "530a194e302ca5244733d2b0d9e7408c",
     "semantic_hash": ""
   },
   "test/sync_engine_test.dart": {
-    "mtime": 1796171149.9747665,
-    "seen": 1796205636.919262,
-    "ast_hash": "cd7b4afeb2ee8536b3d0c08df650bc3d",
+    "mtime": 1796327606.8471098,
+    "seen": 1796327671.692551,
+    "ast_hash": "4bc36322e0a53631a3ef002bdc9fafc8",
     "semantic_hash": ""
   },
   "test/transaction_form_widget_test.dart": {
@@ -469,9 +469,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796209260.2835217,
-    "seen": 1796210843.072886,
-    "ast_hash": "8170b052eacea4e0349e72ed8ff6e03e",
+    "mtime": 1796327606.8433962,
+    "seen": 1796327671.692805,
+    "ast_hash": "a03f1b448a1db0eb596271c3e701d1a5",
     "semantic_hash": ""
   },
   "docs/App Details.md": {
@@ -1597,8 +1597,8 @@
     "semantic_hash": ""
   },
   "lib/features/common/widgets/summary_card.dart": {
-    "mtime": 1796210476.4346204,
-    "seen": 1796210843.072536,
+    "mtime": 1796210903.939491,
+    "seen": 1796327671.6924539,
     "ast_hash": "f36765617815d7a2a7c23b24c9a8a870",
     "semantic_hash": ""
   },
@@ -3571,8 +3571,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/dashboard_screen.dart": {
-    "mtime": 1796210476.2306674,
-    "seen": 1796210843.0725372,
+    "mtime": 1796210903.9396427,
+    "seen": 1796327671.6924548,
     "ast_hash": "c3e35a9b49ac6289af5a57e0d2170cc9",
     "semantic_hash": ""
   },
@@ -3625,8 +3625,8 @@
     "semantic_hash": ""
   },
   "lib/features/dashboard/widgets/dashboard_summary_cards.dart": {
-    "mtime": 1796210476.2304075,
-    "seen": 1796210843.072544,
+    "mtime": 1796210903.9397688,
+    "seen": 1796327671.692462,
     "ast_hash": "6a9c275aeb7c7108f00054064f8fc363",
     "semantic_hash": ""
   },
@@ -3757,8 +3757,8 @@
     "semantic_hash": ""
   },
   "lib/features/shell/app_shell.dart": {
-    "mtime": 1796210762.028141,
-    "seen": 1796210843.07256,
+    "mtime": 1796210903.9398863,
+    "seen": 1796327671.692477,
     "ast_hash": "f8c923d1efeabab7ac6b273bb3d44e96",
     "semantic_hash": ""
   },
@@ -3799,8 +3799,8 @@
     "semantic_hash": ""
   },
   "lib/features/transactions/transaction_form_screen.dart": {
-    "mtime": 1796210463.2285168,
-    "seen": 1796210843.072565,
+    "mtime": 1796210903.940028,
+    "seen": 1796327671.692482,
     "ast_hash": "54e4cd98c431bd421561c81ad269ee3e",
     "semantic_hash": ""
   },
@@ -4087,9 +4087,9 @@
     "semantic_hash": ""
   },
   "lib/sync/sync_service.dart": {
-    "mtime": 1796171149.9731276,
-    "seen": 1796205636.91923,
-    "ast_hash": "76fd13677b4c45d37ec8d3c6ad9d12e2",
+    "mtime": 1796327637.026453,
+    "seen": 1796327671.692516,
+    "ast_hash": "005543e909f03ce7cfbad29b96de2a31",
     "semantic_hash": ""
   },
   "test/view_models_test.dart": {

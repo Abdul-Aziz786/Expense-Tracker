@@ -658,6 +658,54 @@ void main() {
   });
 
   test(
+    'a stale pending row does not overwrite another device\'s field edit',
+    () async {
+      // Phone B shares the cloud with phone A (the default setUp device).
+      final dbB = AppDatabase.memory();
+      addTearDown(dbB.close);
+      final transactionsB = TransactionRepository(dbB, 'device-B');
+      final engineB = SyncEngine(dbB, remote);
+      // The fake stamps updated_at from the clock; keep each pass distinct.
+      Future<void> tick() =>
+          Future<void>.delayed(const Duration(milliseconds: 5));
+
+      final id = await transactions.add(txInput('Coffee', 450));
+      await engine.run();
+      await tick();
+      await engineB.run();
+      await tick();
+
+      // A edits the note offline while B edits the amount and syncs first.
+      await transactions.update(
+        (await transactions.find(id))!,
+        txInput('Coffee + cake', 450),
+      );
+      await transactionsB.update(
+        (await transactionsB.find(id))!,
+        txInput('Coffee', 600),
+      );
+      await engineB.run();
+      await tick();
+      await engine.run();
+      await tick();
+      await engineB.run();
+
+      for (final tx in [
+        (await transactions.find(id))!,
+        (await transactionsB.find(id))!,
+      ]) {
+        expect(tx.amountCents, 600, reason: 'B\'s amount edit must survive');
+        expect(tx.note, 'Coffee + cake', reason: 'A\'s note edit must survive');
+      }
+      final cloud = remote.cloudRows['transactions']!.firstWhere(
+        (row) => row['id'] == id,
+      );
+      expect(cloud['amount_cents'], 600);
+      expect(cloud['note'], 'Coffee + cake');
+    },
+  );
+
+  test(
     'offline run leaves local writes pending and does not touch cloud',
     () async {
       setOnline(false);
